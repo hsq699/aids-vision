@@ -1,0 +1,466 @@
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    background-image: url('/static/css/bg.jpg'); /* 替换为你的图片URL */
+    background-repeat: no-repeat; /* 不重复显示图片 */
+    background-size: cover; /* 图片覆盖整个页面 */
+    background-position: center center; /* 图片居中显示 */
+    background-attachment: fixed; /* 图片固定不滚动 */
+}
+
+header {
+  position: absolute;
+  height: 80px;
+    width: 1500px;
+    left: 15%;
+  background: url(head_bg.png) no-repeat top center;
+  h1 {
+    font-size: 40px;
+    color: #fff;
+    text-align: center;
+    line-height: 80px;
+  }
+  .showTime {
+    position: absolute;
+    top: 0;
+    right: 30px;
+    line-height: 80px;
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+.container {
+    display: flex;
+    justify-content: center; /* 水平居中 */
+    /*align-items: center; !* 垂直居中 *!  */
+}
+
+
+.navbar {
+    z-index: 2;
+    position: fixed; /* 固定导航栏 */
+    top: 0;
+    left: 0;
+    /*width: 100vw;*/
+    width: 180px;
+    display: flex;
+}
+
+#checkbox {
+    display: none;
+}
+
+.navbar label {
+    position: absolute;
+    top: 0;
+    left: 50px;
+    width: 48px;
+    /*width: calc(100vw - 80px);*/
+    height: 43px;
+    font-size: 30px;
+    color: #5a738e;
+    background-color: #53d8fa;
+    padding-left: 20px;
+    border: 1px solid #d9dee4;
+    cursor: pointer;
+    transition: all 0.5s;
+}
+
+.navbar ul {
+    list-style: none;
+    width: 50px;
+    height: 100vh;
+    background-color: #00010a;
+    transition: all 0.5s;
+    overflow: auto; /* 改为auto以便在需要时出现滚动条 */
+    max-height: 100vh; /* 限制最大高度为视口高度 */
+}
+
+.navbar ul li {
+    height: 70px;
+    margin-bottom: 10px;
+}
+
+.navbar ul li:first-child {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 10px;
+}
+
+.navbar ul li:first-child img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+}
+
+.navbar ul li:first-child span {
+    display: none;
+    color: #fff;
+    white-space: nowrap;
+    padding-left: 10px;
+}
+
+.navbar ul li a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    color: #d1d1d1;
+    text-decoration: none;
+    transition: color 0.3s, background-color 0.3s; /* 添加过渡效果 */
+}
+
+.navbar ul li a i {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.navbar ul li a span {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.navbar ul li a:hover {
+    color: #fff;
+    background-color: #35495d;
+}
+
+/* 导航展开时的样式 */
+.navbar input:checked + label {
+    left: 200px;
+}
+
+.navbar input:checked ~ ul {
+    width: 200px;
+}
+
+.navbar input:checked ~ ul li:first-child {
+    justify-content: flex-start;
+}
+
+.navbar input:checked ~ ul li:first-child span {
+    display: block;
+}
+
+.navbar input:checked ~ ul li a {
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+.navbar input:checked ~ ul li a i {
+    font-size: 20px;
+    margin: 0 15px 0 30px;
+}
+
+.navbar input:checked ~ ul li a span {
+    font-size: 14px;
+}
+
+/* 下拉菜单样式 */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 200px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    transition: opacity 0.3s ease; /* 动画效果 */
+}
+
+.dropdown-menu li a {
+    color: black;
+    padding: 12px 16px; /* 调整为合适的内边距 */
+    text-decoration: none;
+    display: block;
+    transition: background-color 0.3s; /* 添加过渡效果 */
+}
+
+.dropdown-menu li a:hover {
+    background-color: #f1f1f1;
+}
+
+li:hover .dropdown-menu {
+    display: block;
+    opacity: 1;
+}
+/* 移除全局隐藏大图标和文本的样式 */
+.navbar a .nav-text,
+.navbar a .nav-icon {
+    /* 默认状态下不再隐藏，但在小屏幕上仍然会隐藏 */
+}
+/* 响应式样式调整 */
+@media (max-width: 768px) {
+    .navbar label {
+        left: 0;
+        width: 100%;
+    }
+
+    .navbar ul {
+        width: 100%;
+    }
+
+    .navbar input:checked + label {
+        left: 0;
+    }
+
+    .navbar input:checked ~ ul {
+        width: 100%;
+        overflow: auto; /* 响应式时可能仍然需要滚动条 */
+    }
+
+    .navbar a .nav-icon,
+    .navbar a .nav-text {
+        display: none;
+    }
+
+    .navbar a .nav-icon-small {
+        display: inline-block;
+    }
+}
+
+/* 默认状态下，文本和图标都可见（但在小屏幕上被重写） */
+.navbar a .nav-text,
+.navbar a .nav-icon {
+    display: inline-block;
+}
+
+/* 当导航栏收起时（复选框未选中），隐藏文本 */
+.navbar input:not(:checked) ~ ul li a .nav-text {
+    display: none;
+}
+
+/* 可选：当导航栏收起时，调整图标大小或间距以适应没有文本的空间 */
+/* 这里可以根据需要添加具体的样式 */
+.navbar input:not(:checked) ~ ul li a .nav-icon {
+    display: none;
+}
+
+/* 下拉菜单滚动条样式（WebKit浏览器） */
+.dropdown-menu::-webkit-scrollbar {
+    width: 10px; /* 滚动条宽度 */
+}
+
+.dropdown-menu::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: #ee0707; /* 滚动条颜色 */
+    -webkit-box-shadow: inset 0 0 5px rgba(232, 7, 7, 0.2); /* 滚动条阴影效果 */
+}
+
+.dropdown-menu::-webkit-scrollbar-track {
+    border-radius: 10px;
+    background: #005fff; /* 滚动条轨道颜色 */
+    -webkit-box-shadow: inset 0 0 5px rgba(231, 23, 23, 0.94); /* 轨道阴影效果 */
+}
+
+.dropdown-menu li a {
+    color: black;
+    padding: 12px 16px; /* 调整为合适的内边距 */
+    text-decoration: none;
+    display: block;
+    transition: background-color 0.3s; /* 添加过渡效果 */
+}
+
+.dropdown-menu li a:hover {
+    background-color: #f1f1f1;
+}
+
+li:hover .dropdown-menu {
+    display: block;
+    opacity: 1;
+}
+
+/* ... 其余样式保持不变 ... */
+
+/* 响应式样式调整 */
+@media (max-width: 768px) {
+    .navbar label {
+        left: 0;
+        width: 100%;
+    }
+
+    .navbar ul {
+        width: 100%;
+    }
+
+    /* ... 其余响应式样式保持不变 ... */
+
+    .navbar a .nav-icon,
+    .navbar a .nav-text {
+        display: none;
+    }
+
+    .navbar a .nav-icon-small {
+        display: inline-block;
+    }
+}
+
+/* 默认状态下，文本和图标都可见（但在小屏幕上被重写） */
+.navbar a .nav-text,
+.navbar a .nav-icon {
+    display: inline-block;
+}
+
+/* 当导航栏收起时（复选框未选中），隐藏文本 */
+.navbar input:not(:checked) ~ ul li a .nav-text {
+    display: none;
+}
+
+/* 可选：当导航栏收起时，调整图标大小或间距以适应没有文本的空间 */
+.navbar input:not(:checked) ~ ul li a .nav-icon {
+    display: none;
+}
+
+/*----------------------------------------------------*/
+*{
+  padding:0;
+  margin:0;
+}
+
+li {
+  list-style:none;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  /*display: flex;  */
+}
+
+:root {
+  --s: 12; /* 总的项目数量 */
+  --h: 36; /* 每个项目的高度 */
+  --speed: 3s; /* 动画速度 */
+  --items-per-row: 1; /* 每行的项目数量 */
+}
+
+.g-container2 {
+  width: calc(var(--items-per-row) * 600px); /*宽度*/
+  margin: auto;
+  height: calc((var(--s) / var(--items-per-row)) * var(--h) * 1px); /* 根据项目数量和每行项目数量计算总高度 */
+  line-height: calc(var(--h) * 1px);
+  font-size: 18px;
+  /*background: #5db2f4;*/
+  background: transparent; /* 修改背景为透明 */
+  /*border: 2px solid #d3feff; !* 添加边框 *!*/
+  color: #fff;
+  overflow: hidden;
+}
+
+.g-container2 {
+  /* 其他样式保持不变 */
+  position: absolute; /* 或者 relative，取决于你的布局需求 */
+  top: 20px; /* 将顶部边缘移动到父元素高度的50% */
+  left: 65%; /* 将左边缘移动到父元素宽度的50% */
+  transform: translate(15%, 40%);
+}
+
+.g-container2 ul {
+  display: flex;
+  flex-wrap: wrap; /* 允许换行 */
+  flex-direction: row; /* 水平排列 */
+}
+
+.g-container2 ul li {
+  flex-shrink: 0;
+  width: calc(100% / var(--items-per-row)); /* 根据每行的项目数量计算宽度 */
+  padding-left: 10px;
+  box-sizing: border-box;
+}
+
+.g-container2 ul {
+  animation: move calc(var(--speed) * var(--s)) steps(var(--s)) infinite;
+}
+
+a {
+  text-decoration: none;
+  color: #69fcfb; /*字体颜色*/
+}
+
+.g-container2 ul li {
+  white-space: nowrap;
+  cursor: pointer;
+  animation: liMove calc(var(--speed)) infinite;
+
+}
+.g-container2 ul li {
+  text-align: center; /* 水平居中文字 */
+  height: var(--h) * 3px; /* 设置列表项的高度 */
+  line-height: var(--h) * 1px; /* 设置行高与高度相等，实现垂直居中 */
+}
+
+@keyframes move {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(0, calc(-1 * var(--h) * (var(--s) / var(--items-per-row)) * 1px)); /* 注意这里修正了px的位置 */
+  }
+}
+
+@keyframes liMove {
+  0% {
+    transform: translate(0, 0);
+  }
+  80%,
+  100%  {
+    transform: translate(0, calc(var(--h) * -1px));
+  }
+}
+
+/*------------*/
+.overlay-text {
+            position: absolute; /* 绝对定位 */
+            top: 640px; /* 距离页面顶部的距离 */
+            left: 740px; /* 距离页面左边的距离 */
+            z-index: 9999; /* 确保元素显示在最上层 */
+            color: white; /* 文本颜色 */
+            font-size: 20px; /* 字体大小 */
+            /*background-color: rgba(0, 0, 0, 0.5); !* 背景颜色，半透明黑色 *!*/
+            padding: 3px; /* 内边距 */
+        }
+.overlay-text-province {
+        position: absolute; /* 绝对定位 */
+        top: 660px; /* 距离页面顶部的距离 */
+        left: 740px; /* 距离页面左边的距离 */
+        z-index: 9999; /* 确保元素显示在最上层 */
+        color: white; /* 文本颜色 */
+        font-size: 20px; /* 字体大小 */
+        /*background-color: rgba(0, 0, 0, 0.5); !* 背景颜色，半透明黑色 *!*/
+        padding: 3px; /* 内边距 */
+}
+
+.box {
+    z-index: auto;
+}
+
+.welcome {
+    position: absolute; /* 绝对定位 */
+    height: 100px;
+    width: 500px;
+    top: 300px; /* 距离页面顶部的距离 */
+    left: 820px; /* 距离页面左边的距离 */
+    color: white; /* 文本颜色 */
+    font-size: 60px; /* 字体大小 */
+    padding: 3px; /* 内边距 */
+}
+.welcome2 {
+    position: absolute; /* 绝对定位 */
+    height: 100px;
+    width: 1000px;
+    top: 500px; /* 距离页面顶部的距离 */
+    left: 600px; /* 距离页面左边的距离 */
+    color: white; /* 文本颜色 */
+    font-size: 40px; /* 字体大小 */
+    padding: 3px; /* 内边距 */
+}

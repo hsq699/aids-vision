@@ -1,0 +1,319 @@
+body {
+    background-image: url('bg.jpg'); /* 替换为你的图片URL */
+    background-repeat: no-repeat; /* 不重复显示图片 */
+    background-size: cover; /* 图片覆盖整个页面 */
+    background-position: center center; /* 图片居中显示 */
+    background-attachment: fixed; /* 图片固定不滚动 */
+    display: flex;
+}
+
+.div-border {
+    border-top: 3px solid #69fcfb; /* 为上边添加红色边框 */
+    /*border-right: 3px dashed #69fcfb; !* 为右边添加绿色虚线边框 *!*/
+    /*border-bottom: 4px dotted #69fcfb; !* 为下边添加蓝色点线边框 *!*/
+    /*border-left: 5px double #69fcfb; !* 为左边添加紫色双线边框 *!*/
+    border-right: 3px solid #69fcfb;
+    border-bottom: 3px solid #69fcfb;
+    border-left: 3px solid #69fcfb;
+}
+
+header {
+  position: absolute;
+  height: 150px;
+  background: url(../images/head_bg.png) no-repeat top center;
+  h1 {
+    font-size: 40px;
+    color: #fff;
+    text-align: center;
+    line-height: 80px;
+  }
+
+}
+.container {
+    display: flex;
+    justify-content: center; /* 水平居中 */
+    /*align-items: center; !* 垂直居中 *!  */
+}
+
+.chart-wrapper {
+    position: relative;
+    width: 900px; /* 与图表容器宽度一致 */
+    height: 500px; /* 与图表容器高度一致 */
+}
+
+.chart-wrapper::before {
+    top: 0;
+    left: 0;
+}
+
+.chart-wrapper::after {
+    top: 0;
+    right: 0;
+}
+
+.chart-wrapper > .chart-container::before {
+    bottom: 0;
+    left: 0;
+}
+
+.chart-wrapper > .chart-container::after {
+    bottom: 0;
+    right: 0;
+}
+
+.overlay-text {
+            position: absolute; /* 绝对定位 */
+            top: 660px; /* 距离页面顶部的距离 */
+            left: 740px; /* 距离页面左边的距离 */
+            z-index: 9999; /* 确保元素显示在最上层 */
+            color: white; /* 文本颜色 */
+            font-size: 20px; /* 字体大小 */
+            /*background-color: rgba(0, 0, 0, 0.5); !* 背景颜色，半透明黑色 *!*/
+            padding: 3px; /* 内边距 */
+        }
+
+.overlay-text-province {
+            position: absolute; /* 绝对定位 */
+            top: 660px; /* 距离页面顶部的距离 */
+            left: 740px; /* 距离页面左边的距离 */
+            z-index: 9999; /* 确保元素显示在最上层 */
+            color: white; /* 文本颜色 */
+            font-size: 20px; /* 字体大小 */
+            /*background-color: rgba(0, 0, 0, 0.5); !* 背景颜色，半透明黑色 *!*/
+            padding: 3px; /* 内边距 */
+        }
+
+.scrollable-table-container {
+    height: 500px; /* 设置你希望表格容器的高度 */
+    overflow-y: auto; /* 当内容超出容器高度时，显示垂直滚动条 */
+    border: 1px solid #69fcfb; /* 可选的边框样式 */
+    padding: 5px; /* 可选的内边距 */
+}
+
+.scrollable-table-container table {
+    width: 400px; /* 使表格宽度适应容器宽度 */
+    border-collapse: collapse; /* 合并相邻边框 */
+}
+
+.scrollable-table-container th, .scrollable-table-container td {
+    border: 1px solid #ddd; /* 设置单元格边框样式 */
+    padding: 8px; /* 设置单元格内边距 */
+}
+
+.g-container {
+  width: 100px; /*宽度*/
+  margin: auto;
+  height: 1000px;
+  line-height:50px;
+  font-size: 20px;
+  background: transparent; /* 修改背景为透明 */
+  /*border: 2px solid #d3feff; !* 添加边框 *!*/
+  color: #fff;
+  overflow: hidden;
+}
+
+.g-container {
+  /* 其他样式保持不变 */
+  position: absolute; /* 或者 relative，取决于你的布局需求 */
+  top: 20px;
+  left: 70%;
+  transform: translate(15%, 40%);
+}
+#patient-list-container {
+    width: 80%; /* 设置容器宽度为页面宽度的80% */
+    margin: 20px auto; /* 上下外边距为20px，并水平居中 */
+    padding: 1px; /* 设置内边距 */
+    /*border: 1px solid #ccc; !* 可选：添加边框 *!*/
+    background-color: #90eaff;
+    /* 其他你想要的样式 */
+}
+.scrollable-table-container {
+    width: 20%; /* 设置宽度为100% */
+    overflow-x: auto; /* 如果表格宽度超过容器，显示水平滚动条 */
+    /* 其他你想要的样式，比如边框、内边距等 */
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+/* 滚动条整体样式，应用于 .scrollable-table-container */
+.scrollable-table-container::-webkit-scrollbar {
+    width: 10px; /* 垂直滚动条的宽度 */
+    height: 10px; /* 水平滚动条的高度（如果需要的话） */
+}
+
+/* 滚动条里面的小方块（滑块） */
+.scrollable-table-container::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: #005fff;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
+}
+
+/* 滚动条里面的轨道 */
+.scrollable-table-container::-webkit-scrollbar-track {
+    border-radius: 10px;
+    background: #535353;
+    box-shadow: inset 0 0 5px rgba(231, 23, 23, 0.94);
+}
+
+.scrollable-table-container th {
+    font-weight: bold;
+    /*width: 170px;*/
+    color: #fffefe;
+}
+
+.scrollable-table-container td {
+    /*width: 170px;*/
+    color: #47ffa1;
+
+}
+
+/*----------------------------------------------*/
+#virus-chart-container {
+    position: absolute;
+    width: 651px;
+    height: 535px;
+    top: 133px;
+    left: 40px;
+}
+
+/*[{"cid":"55a530e3c0904c8a8743e04b04a75adc","width":"651px","height":"535px","top":"133px","left":"129px"},*/
+/*{"cid":"748de909dea7497bb5bcf0f48959ab7a","width":"655px","height":"539px","top":"668px","left":"128px"},*/
+/*{"cid":"3d7d03367dbb45ba831fc9f810806a9a","width":"684px","height":"1073px","top":"135px","left":"780px"},*/
+/*{"cid":"053b249eab28453488123d6d20c1dda5","width":"591px","height":"500px","top":"134px","left":"1464px"},*/
+/*{"cid":"cb201fb339a4493299edd8b0f086563f","width":"586px","height":"572px","top":"635px","left":"1467px"},*/
+
+
+#cd4-chart-container {
+    position: absolute; /* 绝对定位 */
+    width: 655px;
+    height: 539px;
+    top : 668px;
+    left: 40px;
+    /*margin-bottom: 30px;*/
+}
+
+
+#pie-chart-container {
+    position: absolute; /* 绝对定位 */
+    width:591px;
+    height:500px;
+    top:134px;
+    left:1464px;
+}
+
+
+.table-show {
+    position: absolute; /* 绝对定位 */
+    width: 500px;
+    height: 960px;
+    top: 135px;
+    left: 860px;
+}
+
+.table-show2 {
+    position: absolute;
+    width: 150px;
+    height: 120px;
+    /* top 和 left 都设置为 50%，然后通过 transform 向上和向左移动元素自身宽度和高度的一半 */
+    top: 635px;
+    left: 1467px;
+    /*transform: translate(-50%, -50%); !* 移动元素自身的宽度和高度的50% *!*/
+}
+
+.table-show2 form {
+    width: 300px;
+    height: 200px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #7ca9e5;
+}
+/*width":"586px","height":"572px","top":"635px","left":"1467px"},*/
+
+.table-show2 form p {
+    margin-bottom: 15px;
+}
+
+.table-show2 form button {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    /*color: white;*/
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.table-show2 form button:hover {
+    background-color: #45a049;
+}
+ /* 添加一个名为.table-show2的div的样式 */
+    .table-show2 {
+        width: 500px; /* 设置框的宽度 */
+        padding: 20px; /* 添加内边距 */
+        /*border: 1px solid #ccc; !* 添加边框 *!*/
+        border-radius: 10px; /* 圆角边框 */
+        margin: 0 auto; /* 居中显示（如果宽度小于容器宽度） */
+        background-color: transparent; /* 将背景设置为透明 */
+    }
+
+    /* 添加按钮的样式 */
+    .table-show2 button[type="submit"] {
+        border-radius: 5px; /* 圆角边框 */
+        padding: 10px 20px; /* 内边距 */
+        background-color: #4CAF50; /* 背景色 */
+        border: none; /* 移除边框 */
+        /* 标注：以下更改按钮的字体颜色 */
+        color: white; /* 文本颜色 */
+        cursor: pointer; /* 鼠标悬停时变为手形 */
+        transition: background-color 0.3s ease; /* 过渡效果 */
+    }
+
+
+.file {
+    position: relative;
+    display: inline-block;
+    /*background: #D0EEFF;*/
+    border: 1px solid #99D3F5;
+    border-radius: 4px;
+    padding: 4px 12px;
+    overflow: hidden;
+    color: #1E88C7;
+    text-decoration: none;
+    text-indent: 0;
+    line-height: 20px;
+}
+.file input {
+    position: absolute;
+    font-size: 100px;
+    right: 0;
+    top: 0;
+    opacity: 0;
+}
+.file:hover {
+    background: #AADFFD;
+    border-color: #78C3F3;
+    color: #004974;
+    text-decoration: none;
+}
+
+/* 自定义文件上传按钮的样式 */
+    .custom-file-upload {
+        position: relative;
+        display: inline-block;
+    }
+
+    .custom-file-upload button {
+        padding: 8px 16px; /* 按钮的内边距 */
+        /*background-color: #f1f1f1; !* 按钮的背景色 *!*/
+        /*border: 1px solid #ccc; !* 边框 *!*/
+        border-radius: 4px; /* 圆角 */
+        cursor: pointer; /* 鼠标指针样式 */
+    }
+
+    /* 按钮悬停效果 */
+    .custom-file-upload button:hover {
+        /*background-color: #ddd; !* 悬停时的背景色 *!*/
+    }
+
+
+

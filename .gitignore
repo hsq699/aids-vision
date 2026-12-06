@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.idea/
+*.log
+db.sqlite3
+
+# 备份与实验脚本（主链路之外）
+*.bak
+CD4预测备份.py
+病毒载量预测备份.py
+predict2.py

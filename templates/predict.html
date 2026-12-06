@@ -1,0 +1,202 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <title>预测结果</title>  
+    <link rel="stylesheet" href="../static/css/styles.css">
+    <link rel="stylesheet" href="../static/css/daohang.css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous">
+    <!-- 引入ECharts库 -->  
+    <script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.3.3/echarts.min.js"></script>
+    <style>
+header {
+  position: absolute;
+  height: 80px;
+    width: 1500px;
+    left: 15%;
+  background: url(../static/css/head_bg.png) no-repeat top center;
+  h1 {
+    font-size: 40px;
+    color: #fff;
+    text-align: center;
+    line-height: 80px;
+  }
+
+}
+
+#welcome3 {
+    position: absolute; /* 绝对定位 */
+    height: 200px;
+    width: 450px;
+    top: 947px; /* 距离页面顶部的距离 */
+    left: 1560px; /* 距离页面左边的距离 */
+    color: white; /* 文本颜色 */
+    font-size: 20px; /* 字体大小 */
+    padding: 3px; /* 内边距 */
+}
+    </style>
+{#    <script src="../static/js/demo.js"></script>#}
+</head>
+
+<body>  
+<div id="welcome3">
+    <div>注意事项：</div>
+    <div>1.请上传csv文件，包含患者ID、PR Seq、PT Seq</div>
+    <div>2.患者ID请勿使用姓名或带有特殊对应关系的编号</div>
+    <div>3.预测结果中好转为1，未好转为0</div>
+    <div>4.以上结果仅供参考，实际与预测有所偏差，如需更准确的结果，请进行一步的检测</div>
+</div>
+<div class="navbar">
+        <input type="checkbox" id="checkbox">
+        <label for="checkbox">
+            <i class="fa fa-bars" aria-hidden="true"></i>
+        </label>
+        <ul>
+            <li>
+                <img src="../static/images/weather1.png" alt="">
+                <span>欢迎您！</span>
+            </li>
+<li>
+    <a href="#">
+        <i class="fas fa-map-marked nav-icon-small" aria-hidden="true"></i>
+        <span>艾滋病可视化</span>
+    </a>
+    <ul class="dropdown-menu">
+        <li><a href="aidsview.html"><i class="fas fa-map-marker mr-2"></i>全国</a></li>
+        <li><a href="beijing.html"><i class="fas fa-map-marker mr-2"></i>北京市</a></li>
+        <li><a href="tianjin.html"><i class="fas fa-map-marker mr-2"></i>天津市</a></li>
+        <li><a href="hebei.html"><i class="fas fas fa-map-marker mr-2"></i>河北省</a></li>
+        <li><a href="shanxi.html"><i class="fas fa-map-marker mr-2"></i>山西省</a></li>
+        <li><a href=neimenggu.html><i class="fas fas fa-map-marker mr-2"></i>内蒙古</a></li>
+        <li><a href="liaoning.html"><i class="fas fa-map-marker mr-2"></i>辽宁省</a></li>
+        <li><a href="jinling.html"><i class="fas fas fa-map-marker mr-2"></i>吉林省</a></li>
+        <li><a href="heilongjiang.html"><i class="fas fa-map-marker mr-2"></i>黑龙江</a></li>
+        <li><a href="shanghai.html"><i class="fas fas fa-map-marker mr-2"></i>上海市</a></li>
+        <li><a href="jiangsu.html"><i class="fas fa-map-marker mr-2"></i>江苏省</a></li>
+        <li><a href="zhejiang.html"><i class="fas fas fa-map-marker mr-2"></i>浙江省</a></li>
+        <li><a href="anhui.html"><i class="fas fa-map-marker mr-2"></i>安徽省</a></li>
+        <li><a href="fujian.html"><i class="fas fas fa-map-marker mr-2"></i>福建省</a></li>
+        <li><a href="jiangxi.html"><i class="fas fa-map-marker mr-2"></i>江西省</a></li>
+        <li><a href="shandong.html"><i class="fas fas fa-map-marker mr-2"></i>山东省</a></li>
+        <li><a href="henan.html"><i class="fas fa-map-marker mr-2"></i>河南省</a></li>
+        <li><a href="hubei.html"><i class="fas fas fa-map-marker mr-2"></i>湖北省</a></li>
+        <li><a href="hunan.html"><i class="fas fa-map-marker mr-2"></i>湖南省</a></li>
+        <li><a href="guangdong.html"><i class="fas fa-map-marker mr-2"></i>广东省</a></li>
+        <li><a href="guangxi.html"><i class="fas fa-map-marker mr-2"></i>广西</a></li>
+        <li><a href="hainan.html"><i class="fas fas fa-map-marker mr-2"></i>海南省</a></li>
+        <li><a href="chongqing.html"><i class="fas fa-map-marker mr-2"></i>重庆市</a></li>
+        <li><a href="sichuan.html"><i class="fas fas fa-map-marker mr-2"></i>四川省</a></li>
+        <li><a href="guizhou.html"><i class="fas fa-map-marker mr-2"></i>贵州省</a></li>
+        <li><a href="yunnan.html"><i class="fas fas fa-map-marker mr-2"></i>云南省</a></li>
+        <li><a href="xizang.html"><i class="fas fa-map-marker mr-2"></i>西藏</a></li>
+        <li><a href="shanxi2.html"><i class="fas fas fa-map-marker mr-2"></i>陕西省</a></li>
+        <li><a href="gansu.html"><i class="fas fa-map-marker mr-2"></i>甘肃省</a></li>
+        <li><a href="qinghai.html"><i class="fas fas fa-map-marker mr-2"></i>青海省</a></li>
+        <li><a href="ningxia.html"><i class="fas fa-map-marker mr-2"></i>宁夏</a></li>
+        <li><a href="xinjiang.html"><i class="fas fas fa-map-marker mr-2"></i>新疆</a></li>
+    </ul>
+</li>
+
+<li>
+    <a href="#">
+        <i class="fas fa-map-marked nav-icon-small" aria-hidden="true"></i>
+        <span>HIV可视化界面</span>
+    </a>
+    <ul class="dropdown-menu">
+        <li><a href="hivview.html"><i class="fas fa-map-marker mr-2"></i>全国</a></li>
+        <li><a href="beijing.html"><i class="fas fa-map-marker mr-2"></i>北京市</a></li>
+        <li><a href="tianjin.html"><i class="fas fa-map-marker mr-2"></i>天津市</a></li>
+        <li><a href="hebei.html"><i class="fas fas fa-map-marker mr-2"></i>河北省</a></li>
+        <li><a href="shanxi.html"><i class="fas fa-map-marker mr-2"></i>山西省</a></li>
+        <li><a href=neimenggu.html><i class="fas fas fa-map-marker mr-2"></i>内蒙古</a></li>
+        <li><a href="liaoning.html"><i class="fas fa-map-marker mr-2"></i>辽宁省</a></li>
+        <li><a href="jinling.html"><i class="fas fas fa-map-marker mr-2"></i>吉林省</a></li>
+        <li><a href="heilongjiang.html"><i class="fas fa-map-marker mr-2"></i>黑龙江</a></li>
+        <li><a href="shanghai.html"><i class="fas fas fa-map-marker mr-2"></i>上海市</a></li>
+        <li><a href="jiangsu.html"><i class="fas fa-map-marker mr-2"></i>江苏省</a></li>
+        <li><a href="zhejiang.html"><i class="fas fas fa-map-marker mr-2"></i>浙江省</a></li>
+        <li><a href="anhui.html"><i class="fas fa-map-marker mr-2"></i>安徽省</a></li>
+        <li><a href="fujian.html"><i class="fas fas fa-map-marker mr-2"></i>福建省</a></li>
+        <li><a href="jiangxi.html"><i class="fas fa-map-marker mr-2"></i>江西省</a></li>
+        <li><a href="shandong.html"><i class="fas fas fa-map-marker mr-2"></i>山东省</a></li>
+        <li><a href="henan.html"><i class="fas fa-map-marker mr-2"></i>河南省</a></li>
+        <li><a href="hubei.html"><i class="fas fas fa-map-marker mr-2"></i>湖北省</a></li>
+        <li><a href="hunan.html"><i class="fas fa-map-marker mr-2"></i>湖南省</a></li>
+        <li><a href="guangdong.html"><i class="fas fa-map-marker mr-2"></i>广东省</a></li>
+        <li><a href="guangxi.html"><i class="fas fa-map-marker mr-2"></i>广西</a></li>
+        <li><a href="hainan.html"><i class="fas fas fa-map-marker mr-2"></i>海南省</a></li>
+        <li><a href="chongqing.html"><i class="fas fa-map-marker mr-2"></i>重庆市</a></li>
+        <li><a href="sichuan.html"><i class="fas fas fa-map-marker mr-2"></i>四川省</a></li>
+        <li><a href="guizhou.html"><i class="fas fa-map-marker mr-2"></i>贵州省</a></li>
+        <li><a href="yunnan.html"><i class="fas fas fa-map-marker mr-2"></i>云南省</a></li>
+        <li><a href="xizang.html"><i class="fas fa-map-marker mr-2"></i>西藏</a></li>
+        <li><a href="shanxi2.html"><i class="fas fas fa-map-marker mr-2"></i>陕西省</a></li>
+        <li><a href="gansu.html"><i class="fas fa-map-marker mr-2"></i>甘肃省</a></li>
+        <li><a href="qinghai.html"><i class="fas fas fa-map-marker mr-2"></i>青海省</a></li>
+        <li><a href="ningxia.html"><i class="fas fa-map-marker mr-2"></i>宁夏</a></li>
+        <li><a href="xinjiang.html"><i class="fas fas fa-map-marker mr-2"></i>新疆</a></li>
+    </ul>
+</li>
+
+        <li>
+            <a href="predictmap.html">
+                <i class="fas fa-chart-line nav-icon-small" aria-hidden="true"></i>
+                <span>全国预测系统</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="predict.html">
+                <i class="fa fa-dna nav-icon-small" aria-hidden="true"></i>
+                <span>基因预测系统</span>
+            </a>
+        </li>
+        </ul>
+
+    </div>
+<header>
+    <h1>基因预测系统</h1>
+</header>
+
+<div class="table-show2">
+<form method="post" enctype="multipart/form-data">  
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">上传文件</button>  
+</form>
+</div>
+
+<!-- 病毒载量折线图 -->  
+<div id="virus-chart-container">{{ virus_chart_html|safe }}</div>  
+  
+<!-- CD4计数折线图 -->  
+<div id="cd4-chart-container">{{ cd4_chart_html|safe }}</div>  
+  
+<!-- 饼图 -->  
+<div id="pie-chart-container">{{ pie_html|safe }}</div>  
+  
+
+
+<!-- 患者信息表格 -->  
+<div class="scrollable-table-container table-show">  
+    <table>  
+        <tr>  
+            <th>患者ID</th>  
+            <th>预测的CD4计数</th>  
+            <th>预测的病毒载量</th>  
+            <th>预计是否好转</th>
+        </tr>  
+        {% for patient in patient_info_list %}  
+        <tr>
+            <td>{{ patient.patient_id }}</td>
+            <td>{{ patient.predicted_cd4_count }}</td>
+            <td>{{ patient.predicted_virus_loads_inverse }}</td>
+            <td>{{ patient.predicted_responder_statuses}}</td>
+        </tr>
+        {% endfor %}
+    </table>  
+</div>
+
+
+</body>  
+</html>

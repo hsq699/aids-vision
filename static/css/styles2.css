@@ -1,0 +1,208 @@
+body {
+    background-image: url('/static/css/bg.jpg'); /* 替换为你的图片URL */
+    background-repeat: no-repeat; /* 不重复显示图片 */
+    background-size: cover; /* 图片覆盖整个页面 */
+    background-position: center center; /* 图片居中显示 */
+    background-attachment: fixed; /* 图片固定不滚动 */
+}
+.div-border {
+    border-top: 3px solid #69fcfb; /* 为上边添加红色边框 */
+    /*border-right: 3px dashed #69fcfb; !* 为右边添加绿色虚线边框 *!*/
+    /*border-bottom: 4px dotted #69fcfb; !* 为下边添加蓝色点线边框 *!*/
+    /*border-left: 5px double #69fcfb; !* 为左边添加紫色双线边框 *!*/
+    border-right: 3px solid #69fcfb;
+    border-bottom: 3px solid #69fcfb;
+    border-left: 3px solid #69fcfb;
+}
+header {
+  position: relative;
+  height: 150px;
+  background: url(head_bg.png) no-repeat top center;
+  h1 {
+    font-size: 40px;
+    color: #fff;
+    text-align: center;
+    line-height: 80px;
+  }
+  .showTime {
+    position: absolute;
+    top: 0;
+    right: 30px;
+    line-height: 80px;
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+.container {
+    display: flex;
+    justify-content: center; /* 水平居中 */
+    /*align-items: center; !* 垂直居中 *!  */
+}
+/*.my-image {*/
+/*    width: 500px;*/
+/*    height: auto;*/
+    /*margin-top: 20px;*/
+    /*margin-right: 30px;*/
+    /*padding: 10px;*/
+    /*position: absolute;*/
+    /*top: 50px;*/
+    /*left: 100px;*/
+/*}*/
+.chart-wrapper {
+    position: relative;
+    width: 900px; /* 与图表容器宽度一致 */
+    height: 500px; /* 与图表容器高度一致 */
+}
+
+.chart-wrapper::before,
+.chart-wrapper::after,
+.chart-wrapper > .chart-container::before,
+.chart-wrapper > .chart-container::after {
+    content: '';
+    position: absolute;
+    width: 15px; /* 边框宽度 */
+    height: 15px; /* 边框宽度 */
+    background-color: black; /* 边框颜色 */
+}
+
+.chart-wrapper::before {
+    top: 0;
+    left: 0;
+}
+
+.chart-wrapper::after {
+    top: 0;
+    right: 0;
+}
+
+/*.chart-wrapper > */
+.chart-container::before {
+    bottom: 0;
+    left: 0;
+}
+
+/*.chart-wrapper > */
+.chart-container::after {
+    bottom: 0;
+    right: 0;
+}
+
+.overlay-text {
+            position: absolute; /* 绝对定位 */
+            top: 660px; /* 距离页面顶部的距离 */
+            left: 740px; /* 距离页面左边的距离 */
+            z-index: 9999; /* 确保元素显示在最上层 */
+            color: white; /* 文本颜色 */
+            font-size: 20px; /* 字体大小 */
+            /*background-color: rgba(0, 0, 0, 0.5); !* 背景颜色，半透明黑色 *!*/
+            padding: 3px; /* 内边距 */
+        }
+.overlay-text-province {
+            position: absolute; /* 绝对定位 */
+            top: 660px; /* 距离页面顶部的距离 */
+            left: 740px; /* 距离页面左边的距离 */
+            z-index: 9999; /* 确保元素显示在最上层 */
+            color: white; /* 文本颜色 */
+            font-size: 20px; /* 字体大小 */
+            /*background-color: rgba(0, 0, 0, 0.5); !* 背景颜色，半透明黑色 *!*/
+            padding: 3px; /* 内边距 */
+        }
+
+/*----------------------------*/
+
+
+*{
+  padding:0;
+  margin:0;
+}
+
+li{
+  list-style:none;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  /*display: flex;  */
+}
+
+:root {
+  --s: 12; /* 总的项目数量 */
+  --h: 36; /* 每个项目的高度 */
+  --speed: 3s; /* 动画速度 */
+  --items-per-row: 1; /* 每行的项目数量 */
+}
+
+.g-container {
+  width: calc(var(--items-per-row) * 600px); /*宽度*/
+  margin: auto;
+  height: calc((var(--s) / var(--items-per-row)) * var(--h) * 1px); /* 根据项目数量和每行项目数量计算总高度 */
+  line-height: calc(var(--h) * 1px);
+  font-size: 18px;
+  /*background: #5db2f4;*/
+  background: transparent; /* 修改背景为透明 */
+  /*border: 2px solid #d3feff; !* 添加边框 *!*/
+  color: #fff;
+  overflow: hidden;
+}
+
+.g-container {
+  /* 其他样式保持不变 */
+  position: absolute; /* 或者 relative，取决于你的布局需求 */
+  top: 20px; /* 将顶部边缘移动到父元素高度的50% */
+  left: 65%; /* 将左边缘移动到父元素宽度的50% */
+  transform: translate(15%, 40%);
+}
+
+ul {
+  display: flex;
+  flex-wrap: wrap; /* 允许换行 */
+  flex-direction: row; /* 水平排列 */
+}
+
+ul li {
+  flex-shrink: 0;
+  width: calc(100% / var(--items-per-row)); /* 根据每行的项目数量计算宽度 */
+  padding-left: 10px;
+  box-sizing: border-box;
+}
+
+ul {
+  animation: move calc(var(--speed) * var(--s)) steps(var(--s)) infinite;
+}
+
+a {
+  text-decoration: none;
+  color: #69fcfb; /*字体颜色*/
+}
+
+ul li {
+  white-space: nowrap;
+  cursor: pointer;
+  animation: liMove calc(var(--speed)) infinite;
+
+}
+ul li {
+  text-align: center; /* 水平居中文字 */
+  height: var(--h) * 3px; /* 设置列表项的高度 */
+  line-height: var(--h) * 1px; /* 设置行高与高度相等，实现垂直居中 */
+}
+
+/*@keyframes move {*/
+/*  0% {*/
+/*    transform: translate(0, 0);*/
+/*  }*/
+/*  100% {*/
+/*    transform: translate(0, calc(-1 * var(--h) * (var(--s) / var(--items-per-row)) * 1px)); !* 注意这里修正了px的位置 *!*/
+/*  }*/
+/*}*/
+
+/*@keyframes liMove {*/
+/*  0% {*/
+/*    transform: translate(0, 0);*/
+/*  }*/
+/*  80%,*/
+/*  100%  {*/
+/*    transform: translate(0, calc(var(--h) * -1px));*/
+/*  }*/
+/*}*/

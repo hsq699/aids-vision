@@ -1,0 +1,13 @@
+# 核心依赖（原始 freeze 见 requirements-full.txt）
+Django==4.2.11
+tensorflow==2.16.1
+keras==3.3.3
+numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.4.2
+xgboost==2.0.3
+pyecharts==2.0.5
+matplotlib==3.8.4
+PyMySQL==1.1.0
+requests==2.31.0
+joblib==1.4.0
